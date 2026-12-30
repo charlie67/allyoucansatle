@@ -472,6 +472,7 @@
   </div>
 </div>
 
+<script src="config.js"></script>
 <script>
 /* ---------- lz-string (decompressFromUTF16), vendored from pieroxy/lz-string (MIT) ---------- */
 var LZ = (function () {
@@ -604,7 +605,8 @@ var MAX_GUESSES = ZOOMS.length;
 // Same-origin: Caddy proxies this path through to satle.ca, which serves the file
 // without CORS headers, so a direct cross-origin fetch would be blocked.
 var DATA_URL = '/satles-v2.lz';
-var IMG_BASE = 'https://satle.ca/maps';
+// Override with tileBaseUrl in config.js; a missing file or empty value means satle.ca.
+var IMG_BASE = ((window.AYCS_CONFIG || {}).tileBaseUrl || 'https://satle.ca/maps').replace(/\/+$/, '');
 var CACHE_KEY = 'aycs-satles-encoded';
 var STATS_KEY = 'aycs-stats';
 
